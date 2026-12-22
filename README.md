@@ -129,9 +129,17 @@ in the GitHub settings commits a `CNAME` file, and the GitHub Pages address then
 forwards to the custom domain. Do not add a `CNAME` file by hand or save the domain
 early: until DNS points to GitHub, visitors of the new site would land on Wix.
 
-1. **Record the current DNS.** Find out who manages the DNS zone (Wix, if the domain
-   uses Wix name servers) and save a copy of every record, including MX, TXT, DKIM
-   and DMARC. This copy is the rollback plan.
+1. **Record the current DNS.** On 22 December 2026 the zone was hosted by Wix
+   (`ns8.wixdns.net`, `ns9.wixdns.net`), so records are edited in the Wix account
+   that holds the domain, under Domains → Manage DNS Records. Public values that day:
+
+   | Host  | Type  | Current value                                      |
+   | ----- | ----- | -------------------------------------------------- |
+   | `@`   | A     | `185.230.63.107`, `185.230.63.171`, `185.230.63.186` |
+   | `www` | CNAME | `cdn3.wixdns.net`                                  |
+
+   There were no MX, root TXT, AAAA or CAA records, so the domain did not receive
+   email. Export the zone again just before the move; it is the rollback plan.
 2. **Verify the domain** in the GitHub account under Settings → Pages → Add a domain.
    Add the TXT record that GitHub shows (`_github-pages-challenge-fdittgen-png`) and
    keep it permanently. This does not affect the live site.

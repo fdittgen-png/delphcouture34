@@ -285,3 +285,25 @@ if (contactForm) {
     window.location.href = `mailto:roger.delphe1@orange.fr?subject=${subject}&body=${body}`;
   });
 }
+
+
+/* ---------------------------------------------------------------
+   MAP — Google Maps loads only when the visitor asks for it
+   --------------------------------------------------------------- */
+
+const mapRequest = document.getElementById('map-request');
+const mapShow = document.getElementById('map-show');
+
+if (mapRequest && mapShow) {
+  mapShow.hidden = false;
+  mapShow.addEventListener('click', () => {
+    const map = document.createElement('iframe');
+    map.src = mapRequest.dataset.mapSrc;
+    map.title = 'Localisation Delph Couture 34 — Castelnau-de-Guers';
+    map.style.cssText = 'border:0;width:100%;height:100%;';
+    map.allowFullscreen = true;
+    map.referrerPolicy = 'no-referrer-when-downgrade';
+    mapRequest.replaceWith(map);
+    map.focus();
+  });
+}

@@ -9,8 +9,8 @@ request. It remains in the history at commit `ad7013a`.
 
 ## Run and maintain
 
-Open `index.html` in a browser. There is no build step. Tailwind CSS, Google Fonts,
-the Google map and, with consent, Google Analytics load from the internet.
+Open `index.html` in a browser. There is no build step. Tailwind CSS, Google Fonts
+and, after the visitor agrees, the Google map and Google Analytics load from the internet.
 
 | File                        | Purpose                                                      |
 | --------------------------- | ------------------------------------------------------------ |

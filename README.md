@@ -184,10 +184,12 @@ results of deployment.
 
 ## Checks after changes
 
-The `Check site` workflow runs on pull requests and on pushes to `main`. It
-validates the HTML and checks that local links, images, fonts and `#section`
-targets exist. Links to other websites are not checked. To run the link check
-locally: `python3 .github/scripts/check_links.py`.
+The `Check and publish` workflow runs on pull requests and on pushes to `main`.
+It validates the HTML and checks that local links, images, fonts and `#section`
+targets exist. Links to other websites are not checked. On `main`, the site is
+published to GitHub Pages only when the checks pass; this needs **Settings →
+Pages → Source** set to **GitHub Actions**. To run the link check locally:
+`python3 .github/scripts/check_links.py`.
 
 Inspect desktop and mobile layouts, image loading, filters, menu and image-viewer
 keyboard controls, focus restoration, reduced motion and the no-JavaScript

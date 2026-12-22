@@ -31,6 +31,10 @@ class Page(HTMLParser):
         self.ids.update(attrs[a] for a in ("id", "name") if attrs.get(a))
         if tag == "link" and attrs.get("rel") == "canonical":
             self.canonical = attrs.get("href")
+        if tag == "meta" and attrs.get("http-equiv", "").lower() == "refresh":
+            match = re.search(r"url=(.+)", attrs.get("content", ""), re.I)
+            if match:
+                self.links.append((line, match[1].strip(" '\"")))
         for name in ("href", "xlink:href", "src", "poster", "action", "data"):
             if name in attrs:
                 self.links.append((line, attrs[name]))

@@ -19,6 +19,7 @@ server. No build, package installation or Node.js runtime is required.
 | `mentions-legales.html`     | Business, privacy and hosting information                     |
 | `404.html`                  | Missing-page recovery                                         |
 | `robots.txt`, `sitemap.xml` | Crawl policy and canonical page/image discovery               |
+| `me-contacter/`, `portfolio/`, … | Redirect pages for the old Wix addresses, listed below |
 
 Essential content is present in HTML. Without JavaScript, visitors can view
 the portfolio, open original images and contact the atelier by phone or email.
@@ -84,28 +85,90 @@ to the custom domain; canonical metadata still follows the GitHub Pages host.
 GitHub Pages URL: <https://fdittgen-png.github.io/delphcouture34/>.
 
 **The custom domain <https://www.delphcouture34.com/> still serves the previous
-Wix site as checked on 18 November 2026.** This redesign does not change DNS.
+Wix site as checked on 22 December 2026.** This redesign does not change DNS.
 Canonical metadata, social image URLs, JSON-LD identifiers, robots and sitemap
 currently match the GitHub Pages release origin. The custom domain remains a
 separate site until a future migration updates its hosting and DNS.
 
-Before moving the custom domain:
+### Old Wix addresses
 
-1. Confirm the intended host and public origin; configure domain validation,
-   HTTPS and DNS with the domain owner.
-2. Update the canonical, social metadata/image URLs, JSON-LD identifiers, robots
-   and sitemap together to match the chosen origin and deployed files.
-   Update the legal page if the hosting provider changes.
-3. Inventory indexed Wix URLs and configure permanent redirects on the chosen
-   host. Known paths include `/me-contacter` → `/#contact`,
-   `/occasions-sp%C3%A9ciales` → `/#costumes`,
-   `/couturi%C3%A8re-sur-mesure` → `/#couture`, and
-   `/mentions-l%C3%A9gales` → `/mentions-legales.html`. Check exact encoded paths:
-   some Wix URLs use decomposed accents. GitHub Pages alone does not offer
-   arbitrary server-side redirect rules.
-4. Verify www/non-www behavior, HTTPS, old URLs, images, contact links, robots
-   and sitemap on the public domain, then check crawling and indexing in the
-   appropriate search-console tools.
+GitHub Pages has no server-side redirect rules, so each old address has a folder
+with a small `index.html` that forwards at once (`meta refresh`, 0 seconds) and
+shows a plain link as a fallback. Google treats an instant meta refresh as a
+permanent redirect. The list below was compared with the Wix menu, footer and
+sitemaps on 22 December 2026.
+
+| Old Wix path                                            | New destination                          |
+| ------------------------------------------------------- | ---------------------------------------- |
+| `/me-contacter`                                         | `/#contact`                              |
+| `/occasions-sp%C3%A9ciales`                             | `/#costumes`                             |
+| `/couturi%C3%A8re-sur-mesure`                           | `/#couture`                              |
+| `/divers`                                               | `/#confection`                           |
+| `/portfolio`                                            | `/#realisations`                         |
+| `/portfolio-collections/couture-sce%CC%80ne`            | `/#realisations`                         |
+| `/portfolio-collections/couture-sce%CC%80ne/costumes`   | `/#realisations`                         |
+| `/portfolio-collections/couture-sce%CC%80ne/the%CC%81atre` | `/#realisations`                      |
+| `/portfolio-collections/couture-sce%CC%80ne/vide%CC%81os-artistes` | `/#realisations`              |
+| `/portfolio-collections/divers`                         | `/#realisations`                         |
+| `/portfolio-collections/divers/meubles`                 | `/#realisations`                         |
+| `/mentions-l%C3%A9gales`                                | `/mentions-legales.html`                 |
+| `/conditions-d-utilisation`                             | `/mentions-legales.html`                 |
+| `/politique-de-confidentialit%C3%A9`                    | `/mentions-legales.html#confidentialite` |
+| `/politique-en-mati%C3%A8re-de-cookies`                 | `/mentions-legales.html#cookies`         |
+
+The accents matter. Top-level Wix pages use composed characters (`%C3%A9`), while
+everything under `portfolio-collections/` uses decomposed ones (`e%CC%81`). The two
+look identical but are different addresses, and Wix answers 404 to the wrong form
+under `portfolio-collections/`. Do not rename or retype these folders. macOS can
+silently change the encoding, so check `git status` before committing from a Mac.
+
+### Moving the custom domain
+
+The order matters. This site is published from a branch, so saving a custom domain
+in the GitHub settings commits a `CNAME` file, and the GitHub Pages address then
+forwards to the custom domain. Do not add a `CNAME` file by hand or save the domain
+early: until DNS points to GitHub, visitors of the new site would land on Wix.
+
+1. **Record the current DNS.** Find out who manages the DNS zone (Wix, if the domain
+   uses Wix name servers) and save a copy of every record, including MX, TXT, DKIM
+   and DMARC. This copy is the rollback plan.
+2. **Verify the domain** in the GitHub account under Settings → Pages → Add a domain.
+   Add the TXT record that GitHub shows (`_github-pages-challenge-fdittgen-png`) and
+   keep it permanently. This does not affect the live site.
+3. **Prepare the origin change** in a pull request, without merging it: replace
+   `https://fdittgen-png.github.io/delphcouture34/` with
+   `https://www.delphcouture34.com/` in `index.html`, `404.html`, `robots.txt` and
+   `sitemap.xml`, and update the sitemap `lastmod`.
+4. **Save the custom domain** `www.delphcouture34.com` in the repository under
+   Settings → Pages, then go straight on to step 5.
+5. **Change only the website records** at the DNS host. Do not change name servers,
+   MX, or mail-related TXT and CNAME records.
+
+   | Host  | Type  | Value                                                                                      |
+   | ----- | ----- | ------------------------------------------------------------------------------------------ |
+   | `www` | CNAME | `fdittgen-png.github.io` (no repository name)                                              |
+   | `@`   | A     | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`                  |
+   | `@`   | AAAA  | `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`  |
+
+   Remove the old Wix A, AAAA and `www` records, because leftovers can block the
+   HTTPS certificate. The AAAA records are optional if the host does not support
+   them. If the zone has CAA records, one must allow `letsencrypt.org`. Never add a
+   wildcard (`*`) record.
+6. **Turn on Enforce HTTPS** in Settings → Pages once GitHub offers it. DNS and the
+   certificate can each take up to 24 hours.
+7. **Merge the origin change**, then check www and non-www, HTTPS, every old address
+   above, images, contact links, robots and sitemap. Submit the sitemap in the
+   search-console tools.
+8. **Keep the Wix site** for a few weeks as a fallback. If the domain is registered
+   at Wix, cancel only the website plan and never the domain itself.
+
+To roll back, restore the saved A, AAAA and `www` records, remove the custom domain
+in Settings → Pages so that the GitHub Pages address works by itself again, and
+revert the origin change if it was merged.
+
+GitHub documentation: [managing a custom domain](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site),
+[verifying a domain](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages)
+and [HTTPS](https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https).
 
 The page supplies readable content and consistent business markup. Rankings,
 indexing and inclusion in AI answers are external outcomes, not guaranteed

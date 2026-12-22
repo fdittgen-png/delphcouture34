@@ -16,6 +16,9 @@ analytics script or runtime CSS CDN.
 - `favicon.svg`: primary monogram icon; `favicon.ico` remains a fallback.
 - `mentions-legales.html`, `404.html`, `robots.txt`, `sitemap.xml`: supporting pages
   and discovery files.
+- `me-contacter/`, `portfolio/`, `portfolio-collections/` and similar folders: redirect
+  pages for the old Wix addresses. Folder names must keep their exact accent encoding;
+  see "Old Wix addresses" in `README.md`.
 
 ## Visual and editorial direction
 
@@ -76,7 +79,7 @@ unverified opening hours or prices. The sitemap lists canonical pages, not
 individual `#section` fragments. Its `lastmod` must represent a real update.
 
 GitHub Pages URL: `https://fdittgen-png.github.io/delphcouture34/`.
-As checked on 18 November 2026, `https://www.delphcouture34.com/` still serves Wix.
+As checked on 22 December 2026, `https://www.delphcouture34.com/` still serves Wix.
 Metadata currently matches the GitHub Pages release origin, including canonical,
 social image URLs, schema IDs, robots and sitemap. DNS has not been changed;
 a repository update alone does not replace the Wix site. For a future custom-domain

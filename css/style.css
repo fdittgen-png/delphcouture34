@@ -198,7 +198,7 @@ section, header, footer { background: var(--fond); color: var(--texte); }
 
 .ouverture { display: grid; }
 .ouverture-texte { padding: calc(var(--nav) + 2rem) var(--marge) 2.4rem; align-self: center; }
-.ouverture h1 { margin-block: 0 1.5rem; }
+.ouverture h1 { margin-block: 0 1.5rem; font-size: min(var(--t-geant), 14vw); }
 .ouverture h1 span { display: block; white-space: nowrap; }
 .ouverture h1 span + span { padding-left: 0.42em; }
 .ouverture .chapeau { margin-bottom: 2rem; }

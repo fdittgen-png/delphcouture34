@@ -197,8 +197,9 @@ section, header, footer { background: var(--fond); color: var(--texte); }
 /* --------------------------------------------------------- HERO (home) */
 
 .ouverture { display: grid; }
-.ouverture-texte { padding: calc(var(--nav) + 2rem) var(--marge) 2.4rem; align-self: center; }
-.ouverture h1 { margin-block: 0 1.5rem; font-size: min(var(--t-geant), 14vw); }
+.ouverture-texte { padding: calc(var(--nav) + 2rem) var(--marge) 2.4rem; align-self: center; container-type: inline-size; }
+/* « et costumière » is 5.5 em wide on one line: 17cqi keeps it inside its own column */
+.ouverture h1 { margin-block: 0 1.5rem; font-size: min(var(--t-geant), 17cqi); }
 .ouverture h1 span { display: block; white-space: nowrap; }
 .ouverture h1 span + span { padding-left: 0.42em; }
 .ouverture .chapeau { margin-bottom: 2rem; }
@@ -215,7 +216,6 @@ section, header, footer { background: var(--fond); color: var(--texte); }
 @media (min-width: 1000px) {
   .ouverture { grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); min-height: 100svh; }
   .ouverture-texte { padding-block: calc(var(--nav) + 1rem) 3rem; padding-left: max(var(--marge), calc((100vw - 88rem) / 2 + var(--marge))); }
-  .ouverture h1 { font-size: min(var(--t-geant), 6.1vw); }
   .diptyque { height: auto; min-height: 0; margin-top: var(--nav); }
   .volet figcaption { padding: 6rem 1.6rem 1.6rem; font-size: 1.35rem; }
 }

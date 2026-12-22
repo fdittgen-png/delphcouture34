@@ -132,6 +132,13 @@ results of deployment.
 
 ## Checks after changes
 
+The `Check and publish` workflow runs on pull requests and on pushes to `main`.
+It validates the HTML and checks that local links, images, fonts and `#section`
+targets exist. Links to other websites are not checked. On `main`, the site is
+published to GitHub Pages only when the checks pass; this needs **Settings →
+Pages → Source** set to **GitHub Actions**. To run the link check locally:
+`python3 .github/scripts/check_links.py`.
+
 Look at the page on a computer and a phone. Check the menu, image viewer, costume
 switch, before/after slider, contact form, telephone and email links, and that the
 JSON-LD and sitemap still parse.

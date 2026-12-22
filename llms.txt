@@ -7,23 +7,31 @@
 - Adresse : 2, rue Bombe Cul, 34120 Castelnau-de-Guers, France
 - Secteur : Castelnau-de-Guers, Pézenas, Agde, Béziers, Sète, Mèze, Hérault
 - Facebook : https://www.facebook.com/delphcouture34
-- Prix : sur devis
+- Prix : sur devis, selon le projet et le budget
 - SIRET : 79429990900018
 
 ## Savoir-faire
 
-- [Costumes de scène](https://www.delphcouture34.com/#realisations) : théâtre, cabaret, carnaval, dessinés, coupés et cousus à la mesure de l’artiste.
-- [Couture sur-mesure](https://www.delphcouture34.com/#couture) : robes de mariée, tenues de cérémonie, pièces du quotidien.
-- [Retouches et upcycling](https://www.delphcouture34.com/#couture) : un vêtement démodé ou abîmé devient une pièce unique.
-- [Confection d’intérieur](https://www.delphcouture34.com/#confection) : rideaux, coussins, housses, têtes de lit, abat-jour, fauteuils.
+- [Costumes de scène](https://www.delphcouture34.com/costumes-de-scene.html) : théâtre, cabaret, danse, cirque et carnaval ; styles classiques, historiques, contemporains ou avant-gardistes, dessinés, coupés et cousus à la mesure de l’artiste.
+- [Couture sur-mesure](https://www.delphcouture34.com/couture-sur-mesure.html) : robes de mariée, tenues de cérémonie, vêtements du quotidien.
+- [Retouches et transformations](https://www.delphcouture34.com/couture-sur-mesure.html#retouches) : ajustements et retouches précises.
+- [Upcycling](https://www.delphcouture34.com/couture-sur-mesure.html#upcycling) : un vêtement démodé ou abîmé devient une pièce unique.
+- [Confection d’intérieur](https://www.delphcouture34.com/confection-interieur.html) : rideaux, coussins, housses, têtes de lit, abat-jour, fauteuils.
+
+## Déroulé d’un projet
+
+1. Consultation : projet, style et budget, à l’atelier ou par téléphone.
+2. Patron et mesures : dessin du modèle, choix des tissus et des finitions.
+3. Confection : coupe et assemblage à l’atelier, sans sous-traitance.
+4. Essayage final : derniers ajustements.
 
 ## Pages
 
-- [Accueil](https://www.delphcouture34.com/) : présentation, créations et savoir-faire.
-- [La méthode](https://www.delphcouture34.com/#methode) : consultation, patron et mesures, confection, essayage final.
+- [Accueil](https://www.delphcouture34.com/) : présentation, savoir-faire et méthode.
+- [Questions fréquentes](https://www.delphcouture34.com/#questions) : univers, robes de mariée, prix, vêtements abîmés, maison, adresse.
 - [Contact](https://www.delphcouture34.com/#contact) : téléphone, email, formulaire et plan.
 - [Mentions légales](https://www.delphcouture34.com/mentions-legales.html)
 
 ## Agents IA
 
-La page d’accueil propose des outils WebMCP aux navigateurs compatibles : get_business_info, get_services, show_creations et prepare_project_request. Aucun outil n’envoie de message : le visiteur vérifie et envoie lui-même sa demande.
+L’accueil et les trois pages de savoir-faire proposent des outils WebMCP aux navigateurs compatibles : get_business_info, get_services, show_creations et prepare_project_request. Aucun outil n’envoie de message : le visiteur vérifie et envoie lui-même sa demande.

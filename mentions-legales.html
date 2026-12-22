@@ -75,6 +75,7 @@
     }
     .back:hover { color: var(--rose); border-bottom-color: var(--rose-clair); }
   </style>
+  <link rel="stylesheet" href="css/consent.css">
 </head>
 <body>
   <main class="container">
@@ -124,7 +125,16 @@
 
     <h2 id="cookies">Cookies et mesure d'audience</h2>
     <p>
-      Ce site utilise <strong>Google Analytics</strong> avec anonymisation des adresses IP pour mesurer l'audience de manière agrégée. Aucun cookie publicitaire n'est déposé. Vous pouvez désactiver les cookies via les paramètres de votre navigateur.
+      Avec votre accord, ce site utilise <strong>Google Analytics</strong>, un service de Google, pour mesurer les visites. Rien n'est chargé ni transmis à Google Analytics avant que vous n'acceptiez. Ces cookies (<strong>_ga</strong> et <strong>_ga_…</strong>) durent 13 mois au maximum et ne servent pas à la publicité.
+    </p>
+    <p>
+      Refuser ne change rien au fonctionnement du site. Votre réponse est conservée 6 mois dans votre navigateur. Vous pouvez la modifier à tout moment.
+    </p>
+    <p>
+      <button type="button" class="consent-link consent-change" data-consent-open hidden>Modifier mon choix</button>
+    </p>
+    <p>
+      Le site charge aussi des polices <strong>Google Fonts</strong> et, sur la page d'accueil, une carte <strong>Google Maps</strong> depuis les serveurs de Google, qui reçoit à cette occasion votre adresse IP.
     </p>
 
     <h2>Droit applicable</h2>
@@ -134,5 +144,6 @@
 
     <a href="./" class="back">&larr; Retour à l'accueil</a>
   </main>
+  <script src="js/consent.js"></script>
 </body>
 </html>

@@ -244,14 +244,7 @@
   <!-- Custom Styles -->
   <link rel="stylesheet" href="css/style.css">
 
-  <!-- Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8C3J9W6PGW"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-8C3J9W6PGW', { anonymize_ip: true });
-  </script>
+  <link rel="stylesheet" href="css/consent.css">
 </head>
 <body class="bg-calicot text-ink font-body antialiased">
 
@@ -732,7 +725,8 @@
       <div class="flex flex-wrap justify-center gap-x-8 gap-y-2 font-mono text-[0.6rem] tracking-[0.18em] uppercase">
         <a href="https://www.facebook.com/delphcouture34" target="_blank" rel="noopener" class="link-stitch text-rose-clair/80 hover:text-rose-clair transition-colors duration-300">Suivre l'atelier &nearr;</a>
         <a href="mentions-legales.html" class="link-stitch hover:text-calicot/70 transition-colors duration-300">Mentions légales</a>
-        <a href="mentions-legales.html" class="link-stitch hover:text-calicot/70 transition-colors duration-300">Confidentialité (RGPD)</a>
+        <a href="mentions-legales.html#confidentialite" class="link-stitch hover:text-calicot/70 transition-colors duration-300">Confidentialité (RGPD)</a>
+        <button type="button" data-consent-open hidden class="consent-link link-stitch hover:text-calicot/70 transition-colors duration-300">Cookies</button>
       </div>
 
       <p class="font-mono text-[0.62rem] tracking-[0.08em]">
@@ -772,5 +766,7 @@
 
   <script src="js/main.js"></script>
   <script src="js/webmcp.js"></script>
+  <!-- Google Analytics loads only after the visitor accepts -->
+  <script src="js/consent.js" data-analytics-id="G-8C3J9W6PGW"></script>
 </body>
 </html>

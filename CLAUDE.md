@@ -14,6 +14,7 @@ website/
 ├── css/style.css       # Design system, stitch motif, slider, lightbox, reveals
 ├── js/main.js          # Nav, mobile menu, reveals, lightbox, avant/après slider, mailto form
 ├── js/webmcp.js        # WebMCP tools for AI agents: read the page, fill the form, never submit
+├── js/consent.js       # Consent request: Google Analytics loads only after a yes
 ├── llms.txt            # Factual summary for AI assistants: keep aligned with the page
 ├── images/             # Curated photos (JPG + WebP pairs, semantic names)
 │   ├── village-rouge.*      # Hero left (also copied as hero.jpg for og:image)

@@ -10,7 +10,7 @@ request. It remains in the history at commit `ad7013a`.
 ## Run and maintain
 
 Open `index.html` in a browser. There is no build step. Tailwind CSS, Google Fonts,
-Google Analytics and the Google map load from the internet.
+the Google map and, with consent, Google Analytics load from the internet.
 
 | File                        | Purpose                                                      |
 | --------------------------- | ------------------------------------------------------------ |
@@ -18,12 +18,17 @@ Google Analytics and the Google map load from the internet.
 | `css/style.css`             | Design system, slider, image viewer and animations           |
 | `js/main.js`                | Menu, image viewer, costume switch, before/after slider, form |
 | `js/webmcp.js`              | WebMCP tools for AI agents, described below                  |
+| `js/consent.js`, `css/consent.css` | Consent request; loads Google Analytics after a yes  |
 | `images/`                   | Photographs as JPG and WebP pairs                            |
 | `mentions-legales.html`     | Business, privacy and hosting information                    |
 | `404.html`                  | Missing-page recovery                                        |
 | `robots.txt`, `sitemap.xml` | Crawl policy and page discovery                              |
 | `llms.txt`                  | Short factual summary for AI assistants                      |
 | `me-contacter/`, `portfolio/`, … | Redirect pages for the old Wix addresses, listed below  |
+
+Google Analytics starts only after a visitor accepts. Do not add its tag to a page
+directly: `js/consent.js` loads it. The answer is kept for 6 months, and the « Cookies »
+link in the footer changes it. Refusing must stay as easy as accepting.
 
 The contact form has no server. Submitting it opens the visitor's mail application
 with a prepared message, which the visitor sends.

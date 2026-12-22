@@ -22,7 +22,7 @@
 ├── images/                     # name.jpg + name.webp + name-640.webp (phones); partage*.jpg = link previews
 ├── me-contacter/, portfolio/, …  # Redirects for old Wix addresses: keep the exact accent encoding
 ```
-Hosting, old addresses and the domain move: see `README.md`. The contact form only opens
+Hosting, old addresses and domain settings: see `README.md`. The contact form only opens
 the visitor's mail application; never imply that the site sent a message.
 Navigation, contact section and footer are repeated in every page: change them together.
 

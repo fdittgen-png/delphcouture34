@@ -39,8 +39,8 @@ with a prepared message, which the visitor sends.
 Keep the ids `accueil`, `realisations`, `costumes`, `couture`, `confection`,
 `methode`, `questions` and `contact` in the home page, `creations`, `mariee`,
 `retouches` and `upcycling` in the service pages, and `confidentialite` and `cookies` in the legal page: the
-old Wix addresses lead to them. Keep local links relative, because the site also
-runs under `/delphcouture34/` on GitHub Pages.
+old Wix addresses lead to them. Keep local links relative, because without the
+custom domain the site runs under `/delphcouture34/` on GitHub Pages.
 
 ## Search engines and AI assistants
 
@@ -68,15 +68,11 @@ Chrome and ChatGPT, and the newer `window.toolManager`. To test in Chrome, turn 
 `chrome://flags/#enable-webmcp-testing`. Chrome offers WebMCP to ordinary visitors
 only on sites with an origin trial token, which is tied to the domain.
 
-## Hosting and custom-domain migration
+## Hosting and custom domain
 
-GitHub Pages URL: <https://fdittgen-png.github.io/delphcouture34/>.
-
-**The custom domain <https://www.delphcouture34.com/> still serves the previous
-Wix site as checked on 22 December 2026.** This redesign does not change DNS.
-Canonical metadata, social image URLs, JSON-LD identifiers, robots and sitemap
-already use `https://www.delphcouture34.com/`, so they need no change at the move.
-Until then, those addresses lead to the Wix site.
+The site is served by GitHub Pages at <https://www.delphcouture34.com/>. The domain
+moved there from Wix on 22 December 2026. <https://delphcouture34.com/> and the GitHub
+Pages URL <https://fdittgen-png.github.io/delphcouture34/> forward to it.
 
 ### Old Wix addresses
 
@@ -110,54 +106,35 @@ look identical but are different addresses, and Wix answers 404 to the wrong for
 under `portfolio-collections/`. Do not rename or retype these folders. macOS can
 silently change the encoding, so check `git status` before committing from a Mac.
 
-### Moving the custom domain
+### Domain settings
 
-The order matters. This site is published from a branch, so saving a custom domain
-in the GitHub settings commits a `CNAME` file, and the GitHub Pages address then
-forwards to the custom domain. Do not add a `CNAME` file by hand or save the domain
-early: until DNS points to GitHub, visitors of the new site would land on Wix.
+The domain is set in the repository under Settings → Pages, with Enforce HTTPS on.
+The site is published by a workflow, so a `CNAME` file has no effect. Do not remove
+the custom domain there: while it is missing, visitors get a "Site not found" page.
 
-1. **Record the current DNS.** On 22 December 2026 the zone was hosted by Wix
-   (`ns8.wixdns.net`, `ns9.wixdns.net`), so records are edited in the Wix account
-   that holds the domain, under Domains → Manage DNS Records. Public values that day:
+The domain is registered at Wix and its DNS is still edited there, under Domains →
+Manage DNS Records (name servers `ns8.wixdns.net` and `ns9.wixdns.net`). **Cancel only
+the Wix website plan, never the domain itself.** Wix warns that the domain points away
+from Wix. That is intended, so do not reconnect it.
 
-   | Host  | Type  | Current value                                      |
-   | ----- | ----- | -------------------------------------------------- |
-   | `@`   | A     | `185.230.63.107`, `185.230.63.171`, `185.230.63.186` |
-   | `www` | CNAME | `cdn3.wixdns.net`                                  |
+| Host                                  | Type  | Value                                                                      |
+| ------------------------------------- | ----- | -------------------------------------------------------------------------- |
+| `@`                                   | A     | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` |
+| `www`                                 | CNAME | `fdittgen-png.github.io` (no repository name)                              |
+| `_github-pages-challenge-fdittgen-png` | TXT   | Proves to GitHub who owns the domain. Keep it permanently.                 |
 
-   There were no MX, root TXT, AAAA or CAA records, so the domain did not receive
-   email. Export the zone again just before the move; it is the rollback plan.
-2. **Verify the domain** in the GitHub account under Settings → Pages → Add a domain.
-   Add the TXT record that GitHub shows (`_github-pages-challenge-fdittgen-png`) and
-   keep it permanently. This does not affect the live site.
-3. **Check the addresses.** `index.html`, `robots.txt` and `sitemap.xml` already use
-   `https://www.delphcouture34.com/`. Update the sitemap `lastmod` if the page changed.
-4. **Save the custom domain** `www.delphcouture34.com` in the repository under
-   Settings → Pages, then go straight on to step 5.
-5. **Change only the website records** at the DNS host. Do not change name servers,
-   MX, or mail-related TXT and CNAME records.
+There are no MX records, so the domain does not receive email. If CAA records are
+ever added, one must allow `letsencrypt.org`, or the HTTPS certificate cannot renew.
+Never add a wildcard (`*`) record.
 
-   | Host  | Type  | Value                                                                                      |
-   | ----- | ----- | ------------------------------------------------------------------------------------------ |
-   | `www` | CNAME | `fdittgen-png.github.io` (no repository name)                                              |
-   | `@`   | A     | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`                  |
-   | `@`   | AAAA  | `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`  |
+DNS records are cached for one hour. After a change to the A or `www` records, GitHub
+may report the domain as "improperly configured" and hold back the certificate until
+that hour has passed. If no certificate follows once the DNS check succeeds, remove
+the custom domain and save it again.
 
-   Remove the old Wix A, AAAA and `www` records, because leftovers can block the
-   HTTPS certificate. The AAAA records are optional if the host does not support
-   them. If the zone has CAA records, one must allow `letsencrypt.org`. Never add a
-   wildcard (`*`) record.
-6. **Turn on Enforce HTTPS** in Settings → Pages once GitHub offers it. DNS and the
-   certificate can each take up to 24 hours.
-7. **Check the result**: www and non-www, HTTPS, every old address
-   above, images, contact links, robots and sitemap. Submit the sitemap in the
-   search-console tools.
-8. **Keep the Wix site** for a few weeks as a fallback. If the domain is registered
-   at Wix, cancel only the website plan and never the domain itself.
-
-To roll back, restore the saved A, AAAA and `www` records, remove the custom domain
-in Settings → Pages so that the GitHub Pages address works by itself again.
+To go back to Wix, set the A records to `185.230.63.107`, `185.230.63.171` and
+`185.230.63.186`, set `www` to `cdn3.wixdns.net`, and remove the custom domain in
+Settings → Pages. This only works while the Wix website plan is active.
 
 GitHub documentation: [managing a custom domain](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site),
 [verifying a domain](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages)

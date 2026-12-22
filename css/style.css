@@ -196,6 +196,8 @@ section, header, footer { background: var(--fond); color: var(--texte); }
 
 /* --------------------------------------------------------- HERO (home) */
 
+/* Widths come from the section (cqw), not the window (vw), which counts the scrollbar */
+.ouverture, #costumes { container-type: inline-size; }
 .ouverture { display: grid; }
 .ouverture-texte { padding: calc(var(--nav) + 2rem) var(--marge) 2.4rem; align-self: center; container-type: inline-size; }
 /* « et costumière » is 5.5 em wide on one line: 17cqi keeps it inside its own column */
@@ -214,8 +216,8 @@ section, header, footer { background: var(--fond); color: var(--texte); }
 }
 .volet + .volet { border-left: 2px dashed var(--calicot); }
 @media (min-width: 1000px) {
-  .ouverture { grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); min-height: 100svh; }
-  .ouverture-texte { padding-block: calc(var(--nav) + 1rem) 3rem; padding-left: max(var(--marge), calc((100vw - 88rem) / 2 + var(--marge))); }
+  .ouverture { grid-template-columns: max(46%, (100% - 88rem) / 2 + var(--marge) + 40rem) minmax(0, 1fr); min-height: 100svh; }
+  .ouverture-texte { padding-block: calc(var(--nav) + 1rem) 3rem; padding-left: max(var(--marge), calc((100cqw - 88rem) / 2 + var(--marge))); }
   .diptyque { height: auto; min-height: 0; margin-top: var(--nav); }
   .volet figcaption { padding: 6rem 1.6rem 1.6rem; font-size: 1.35rem; }
 }
@@ -288,8 +290,8 @@ section, header, footer { background: var(--fond); color: var(--texte); }
   --h: clamp(21rem, 66svh, 40rem);
   display: flex; gap: clamp(0.9rem, 1.8vw, 1.75rem);
   overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity;
-  padding-inline: max(var(--marge), calc((100vw - 88rem) / 2 + var(--marge)));
-  scroll-padding-inline: max(var(--marge), calc((100vw - 88rem) / 2 + var(--marge)));
+  padding-inline: max(var(--marge), calc((100cqw - 88rem) / 2 + var(--marge)));
+  scroll-padding-inline: max(var(--marge), calc((100cqw - 88rem) / 2 + var(--marge)));
   padding-block: 0.4rem 1.6rem;
   scrollbar-width: thin; scrollbar-color: var(--accent) transparent;
 }

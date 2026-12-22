@@ -11,6 +11,8 @@ analytics script or runtime CSS CDN.
 - `css/style.css`: layout, responsive styles, motion and visual identity.
 - `js/main.js`: progressive enhancement for the mobile menu, portfolio filters
   and image viewer; current year in the footer.
+- `js/webmcp.js`: WebMCP tools for AI agents. They read the page and JSON-LD; no tool
+  may send a message. `llms.txt`: factual summary, kept aligned with the page.
 - `fonts/`: self-hosted Fraunces and Instrument Sans WOFF2 files, CSS and licenses.
 - `images/`: original photographs, with WebP/JPG variants.
 - `favicon.svg`: primary monogram icon; `favicon.ico` remains a fallback.
@@ -74,8 +76,8 @@ the actual work with generated or unrelated stock imagery.
 
 Initial HTML carries business facts, services and contact information. JSON-LD
 links `WebSite`, `LocalBusiness`, `Person` and the service catalog; keep it aligned
-with visible content. Do not add hidden FAQ content, fabricated reviews,
-unverified opening hours or prices. The sitemap lists canonical pages, not
+with visible content. Keep the `google-site-verification` tag. Do not add hidden
+FAQ content, fabricated reviews, unverified opening hours or prices. The sitemap lists canonical pages, not
 individual `#section` fragments. Its `lastmod` must represent a real update.
 
 GitHub Pages URL: `https://fdittgen-png.github.io/delphcouture34/`.

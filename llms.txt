@@ -1,0 +1,29 @@
+# Delph Couture 34
+
+> Atelier de couture et de costumes de Delphine Roger, couturière diplômée et costumière-créatrice certifiée, à Castelnau-de-Guers (Hérault, France), près de Pézenas. 30 ans de métier. Aussi connu sous les noms Delphine Couture et Delphine Couture 34.
+
+- Téléphone : +33 7 89 57 55 61
+- Email : roger.delphe1@orange.fr
+- Adresse : 2, rue Bombe Cul, 34120 Castelnau-de-Guers, France
+- Secteur : Castelnau-de-Guers, Pézenas, Agde, Béziers, Sète, Hérault
+- Rendez-vous et délais : à convenir par téléphone. Prix : sur devis.
+- SIRET : 79429990900018
+
+## Savoir-faire
+
+- [Costumes de scène](https://fdittgen-png.github.io/delphcouture34/#costumes) : théâtre, cabaret, danse et carnaval, du classique à l’historique.
+- [Vêtements sur mesure](https://fdittgen-png.github.io/delphcouture34/#couture) : robes de mariée, tenues de cérémonie et vêtements du quotidien.
+- [Retouches et upcycling](https://fdittgen-png.github.io/delphcouture34/#retouches) : ourlets, ajustements, réparations et transformations de vêtements.
+- [Confection d’intérieur](https://fdittgen-png.github.io/delphcouture34/#confection) : rideaux, coussins, abat-jour, habillages de fauteuils et de lits.
+
+## Pages
+
+- [Accueil](https://fdittgen-png.github.io/delphcouture34/) : présentation, savoir-faire, questions pratiques et contact.
+- [Créations](https://fdittgen-png.github.io/delphcouture34/#realisations) : six pièces photographiées.
+- [L’atelier](https://fdittgen-png.github.io/delphcouture34/#atelier) : Delphine Roger et sa façon de travailler.
+- [Contact](https://fdittgen-png.github.io/delphcouture34/#contact) : téléphone, email et plan d’accès.
+- [Mentions légales](https://fdittgen-png.github.io/delphcouture34/mentions-legales.html)
+
+## Agents IA
+
+La page d’accueil propose des outils WebMCP aux navigateurs compatibles : get_business_info, get_services, show_creations et prepare_project_email. Aucun outil n’envoie de message : le visiteur envoie lui-même son email.

@@ -14,11 +14,13 @@ server. No build, package installation or Node.js runtime is required.
 | `index.html`                | Copy, portfolio, contact links, metadata and structured data  |
 | `css/style.css`             | Design tokens, layout, responsive behavior and motion         |
 | `js/main.js`                | Mobile menu, portfolio filters and native-dialog image viewer |
+| `js/webmcp.js`              | WebMCP tools for AI agents, described below                   |
 | `images/`                   | Original photographs, including WebP and JPG variants         |
 | `fonts/`                    | Local Fraunces and Instrument Sans fonts, styles and licenses |
 | `mentions-legales.html`     | Business, privacy and hosting information                     |
 | `404.html`                  | Missing-page recovery                                         |
 | `robots.txt`, `sitemap.xml` | Crawl policy and canonical page/image discovery               |
+| `llms.txt`                  | Short factual summary for AI assistants                       |
 | `me-contacter/`, `portfolio/`, … | Redirect pages for the old Wix addresses, listed below |
 
 Essential content is present in HTML. Without JavaScript, visitors can view
@@ -79,6 +81,31 @@ to the custom domain; canonical metadata still follows the GitHub Pages host.
   separate sitemap pages. Legal and 404 pages currently carry `noindex` and are
   excluded from the sitemap.
 - Keep asset and local page links relative to support the GitHub project path.
+
+## Search engines and AI assistants
+
+These items came from the former Wix site, read on 22 December 2026: the Google
+Search Console tag, the trade in the `h1`, the service details, image data for
+the portfolio photographs, and a `robots.txt` that allows search and AI use. Keep
+the `google-site-verification` tag, because removing it can end the owner's access
+to Search Console.
+
+- `robots.txt` lets every crawler in, including those of ChatGPT and Claude.
+  `Content-Signal` repeats the choice published on the Wix site; `ai-train=yes`
+  allows model training.
+- `llms.txt` repeats facts that are visible on the site. Google does not use it.
+  Update it together with the page.
+- Crawlers read `robots.txt` only at the root of a host, and look for `llms.txt`
+  there too, so both matter once the site is served from its own domain.
+
+`js/webmcp.js` registers four [WebMCP](https://webmachinelearning.github.io/webmcp/)
+tools: `get_business_info`, `get_services`, `show_creations` and
+`prepare_project_email`. They read the page and its JSON-LD, so there is no second
+copy of the facts. None of them sends anything. WebMCP is a draft that still
+changes: the script supports `document.modelContext`, used by Chrome and ChatGPT,
+and the newer `window.toolManager`. To test in Chrome, turn on
+`chrome://flags/#enable-webmcp-testing`. Chrome offers WebMCP to ordinary visitors
+only on sites with an origin trial token, which is tied to the domain.
 
 ## Hosting and custom-domain migration
 
@@ -145,8 +172,8 @@ early: until DNS points to GitHub, visitors of the new site would land on Wix.
    keep it permanently. This does not affect the live site.
 3. **Prepare the origin change** in a pull request, without merging it: replace
    `https://fdittgen-png.github.io/delphcouture34/` with
-   `https://www.delphcouture34.com/` in `index.html`, `404.html`, `robots.txt` and
-   `sitemap.xml`, and update the sitemap `lastmod`.
+   `https://www.delphcouture34.com/` in `index.html`, `404.html`, `robots.txt`,
+   `llms.txt` and `sitemap.xml`, and update the sitemap `lastmod`.
 4. **Save the custom domain** `www.delphcouture34.com` in the repository under
    Settings → Pages, then go straight on to step 5.
 5. **Change only the website records** at the DNS host. Do not change name servers,

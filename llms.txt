@@ -1,0 +1,29 @@
+# Delph Couture 34
+
+> Atelier de Delphine Roger, couturière diplômée et costumière-créatrice certifiée, à Castelnau-de-Guers (Hérault, France), près de Pézenas. 30 ans de métier, atelier fondé en 2013. Aussi connu sous le nom Delphine Couture 34.
+
+- Téléphone : +33 7 89 57 55 61
+- Email : roger.delphe1@orange.fr
+- Adresse : 2, rue Bombe Cul, 34120 Castelnau-de-Guers, France
+- Secteur : Castelnau-de-Guers, Pézenas, Agde, Béziers, Sète, Mèze, Hérault
+- Facebook : https://www.facebook.com/delphcouture34
+- Prix : sur devis
+- SIRET : 79429990900018
+
+## Savoir-faire
+
+- [Costumes de scène](https://www.delphcouture34.com/#realisations) : théâtre, cabaret, carnaval, dessinés, coupés et cousus à la mesure de l’artiste.
+- [Couture sur-mesure](https://www.delphcouture34.com/#couture) : robes de mariée, tenues de cérémonie, pièces du quotidien.
+- [Retouches et upcycling](https://www.delphcouture34.com/#couture) : un vêtement démodé ou abîmé devient une pièce unique.
+- [Confection d’intérieur](https://www.delphcouture34.com/#confection) : rideaux, coussins, housses, têtes de lit, abat-jour, fauteuils.
+
+## Pages
+
+- [Accueil](https://www.delphcouture34.com/) : présentation, créations et savoir-faire.
+- [La méthode](https://www.delphcouture34.com/#methode) : consultation, patron et mesures, confection, essayage final.
+- [Contact](https://www.delphcouture34.com/#contact) : téléphone, email, formulaire et plan.
+- [Mentions légales](https://www.delphcouture34.com/mentions-legales.html)
+
+## Agents IA
+
+La page d’accueil propose des outils WebMCP aux navigateurs compatibles : get_business_info, get_services, show_creations et prepare_project_request. Aucun outil n’envoie de message : le visiteur vérifie et envoie lui-même sa demande.

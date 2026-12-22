@@ -17,10 +17,12 @@ Google Analytics and the Google map load from the internet.
 | `index.html`                | Copy, gallery, contact form, metadata and structured data    |
 | `css/style.css`             | Design system, slider, image viewer and animations           |
 | `js/main.js`                | Menu, image viewer, costume switch, before/after slider, form |
+| `js/webmcp.js`              | WebMCP tools for AI agents, described below                  |
 | `images/`                   | Photographs as JPG and WebP pairs                            |
 | `mentions-legales.html`     | Business, privacy and hosting information                    |
 | `404.html`                  | Missing-page recovery                                        |
 | `robots.txt`, `sitemap.xml` | Crawl policy and page discovery                              |
+| `llms.txt`                  | Short factual summary for AI assistants                      |
 | `me-contacter/`, `portfolio/`, … | Redirect pages for the old Wix addresses, listed below  |
 
 The contact form has no server. Submitting it opens the visitor's mail application
@@ -30,6 +32,30 @@ Keep the ids `accueil`, `realisations`, `costumes`, `couture`, `confection`,
 `methode` and `contact`, and `confidentialite` and `cookies` in the legal page: the
 old Wix addresses lead to them. Keep local links relative, because the site also
 runs under `/delphcouture34/` on GitHub Pages.
+
+## Search engines and AI assistants
+
+- The `google-site-verification` tag comes from the former Wix site. Removing it can
+  end the owner's access to Search Console.
+- `robots.txt` lets every crawler in, including those of ChatGPT and Claude.
+  `Content-Signal` repeats the choice published on the Wix site; `ai-train=yes`
+  allows model training. Crawlers read this file only at the root of a host, so it
+  takes effect once the site is served from its own domain.
+- `sitemap.xml` lists the page once with its photographs. `#section` addresses are not
+  separate pages for a search engine.
+- Structured data must describe what visitors can see. There is no `FAQPage` block,
+  because the page shows no questions and answers.
+- `llms.txt` repeats facts from the site. Google does not use it. Update it together
+  with the page.
+
+`js/webmcp.js` registers four [WebMCP](https://webmachinelearning.github.io/webmcp/)
+tools: `get_business_info`, `get_services`, `show_creations` and
+`prepare_project_request`. They read the page and its JSON-LD, so there is no second
+copy of the facts. The last one fills in the contact form and never submits it. WebMCP
+is a draft that still changes: the script supports `document.modelContext`, used by
+Chrome and ChatGPT, and the newer `window.toolManager`. To test in Chrome, turn on
+`chrome://flags/#enable-webmcp-testing`. Chrome offers WebMCP to ordinary visitors
+only on sites with an origin trial token, which is tied to the domain.
 
 ## Hosting and custom-domain migration
 

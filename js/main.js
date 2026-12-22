@@ -1,309 +1,227 @@
 /* ================================================================
    DELPH COUTURE 34 — interactions
-   Nav state · mobile menu · scroll reveal · lightbox ·
-   avant/après slider · contact form (mailto)
+   Navigation · reveals · défilé · photo viewer · costume switch ·
+   avant/après · contact form (mailto) · map on request
+   Every block checks for its element: pages use only what they need.
    ================================================================ */
+{
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-/* ---------------------------------------------------------------
-   NAVBAR — gains a backdrop once past the hero text
-   --------------------------------------------------------------- */
+  /* --- Navigation: takes the colours of the section under it --- */
 
-const navbar = document.getElementById('navbar');
-const darkSections = document.querySelectorAll('.section-dark, body > footer');
+  const nav = $('.nav');
+  const darkBlocks = $$('.nuit').filter((el) => el.matches('section, header, footer'));
+  let navQueued = false;
 
-function updateNavbar() {
-  navbar.classList.toggle('scrolled', window.scrollY > 40);
-  const navH = navbar.offsetHeight;
-  let overDark = false;
-  darkSections.forEach(section => {
-    const r = section.getBoundingClientRect();
-    if (r.top < navH && r.bottom > navH * 0.5) overDark = true;
-  });
-  navbar.classList.toggle('over-dark', overDark);
-}
-window.addEventListener('scroll', updateNavbar, { passive: true });
-window.addEventListener('resize', updateNavbar, { passive: true });
-/* lazy-loaded images shift the layout without firing a scroll event */
-new ResizeObserver(updateNavbar).observe(document.body);
-updateNavbar();
+  const paintNav = () => {
+    navQueued = false;
+    const middle = nav.offsetHeight / 2;
+    nav.classList.toggle('en-haut', scrollY < 24);
+    nav.classList.toggle('sur-nuit', darkBlocks.some((el) => {
+      const box = el.getBoundingClientRect();
+      return box.top <= middle && box.bottom > middle;
+    }));
+  };
+  const queueNav = () => {
+    if (!navQueued) requestAnimationFrame(paintNav);
+    navQueued = true;
+  };
+  addEventListener('scroll', queueNav, { passive: true });
+  /* Lazy images move the page without a scroll event */
+  new ResizeObserver(queueNav).observe(document.body);
+  paintNav();
 
-/* Scrollspy — highlight the nav link of the section in view */
-const navLinks = document.querySelectorAll('.nav-link');
-const spyObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      navLinks.forEach(link => {
-        link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
-      });
-    }
-  });
-}, { rootMargin: '-35% 0px -60% 0px' });
-
-['realisations', 'couture', 'confection', 'methode', 'contact', 'accueil'].forEach(id => {
-  const el = document.getElementById(id);
-  if (el) spyObserver.observe(el);
-});
-
-
-/* ---------------------------------------------------------------
-   MOBILE MENU
-   --------------------------------------------------------------- */
-
-const menuToggle = document.getElementById('menu-toggle');
-const mobileMenu = document.getElementById('mobile-menu');
-let menuOpen = false;
-
-function setMenu(open) {
-  menuOpen = open;
-  mobileMenu.classList.toggle('open', open);
-  mobileMenu.setAttribute('aria-hidden', String(!open));
-  menuToggle.classList.toggle('menu-open', open);
-  menuToggle.setAttribute('aria-expanded', String(open));
-  document.body.classList.toggle('menu-open', open);
-  document.body.style.overflow = open ? 'hidden' : '';
-  if (open) {
-    mobileMenu.querySelector('a').focus();
-  } else {
-    menuToggle.focus();
-  }
-}
-
-menuToggle.addEventListener('click', () => setMenu(!menuOpen));
-mobileMenu.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => setMenu(false));
-});
-
-/* the menu only exists below lg (1024px) — close it if the viewport grows */
-window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => {
-  if (e.matches && menuOpen) setMenu(false);
-});
-
-
-/* ---------------------------------------------------------------
-   SCROLL REVEAL
-   --------------------------------------------------------------- */
-
-const revealElements = document.querySelectorAll('.reveal, .reveal-stagger');
-
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      revealObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-
-revealElements.forEach(el => revealObserver.observe(el));
-
-
-/* ---------------------------------------------------------------
-   LIGHTBOX
-   --------------------------------------------------------------- */
-
-const galleryItems = Array.from(document.querySelectorAll('.gallery-item'));
-const lightbox = document.getElementById('lightbox');
-const lightboxImg = document.getElementById('lightbox-img');
-const lightboxCaption = document.getElementById('lightbox-caption');
-const lightboxCounter = document.getElementById('lightbox-counter');
-
-let currentIndex = -1;
-
-function showImage(index) {
-  const item = galleryItems[index];
-  const img = item && item.querySelector('img');
-  if (!img) return;
-  currentIndex = index;
-  lightboxImg.style.opacity = '0';
-  lightboxImg.onload = () => { lightboxImg.style.opacity = '1'; };
-  lightboxImg.src = img.currentSrc || img.src;
-  lightboxImg.alt = img.alt;
-  const caption = item.querySelector('.gallery-caption');
-  lightboxCaption.textContent = caption ? caption.childNodes[0].textContent.trim() : '';
-  lightboxCounter.textContent = (index + 1) + ' / ' + galleryItems.length;
-}
-
-function openLightbox(index) {
-  showImage(index);
-  lightbox.classList.add('active');
-  document.body.style.overflow = 'hidden';
-}
-
-function closeLightbox() {
-  lightbox.classList.remove('active');
-  currentIndex = -1;
-  document.body.style.overflow = '';
-}
-
-function navigateLightbox(direction) {
-  if (currentIndex === -1) return;
-  showImage((currentIndex + direction + galleryItems.length) % galleryItems.length);
-}
-
-galleryItems.forEach((item, index) => {
-  item.addEventListener('click', () => openLightbox(index));
-  item.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      openLightbox(index);
-    }
-  });
-});
-
-lightbox.addEventListener('click', (e) => {
-  if (e.target === lightbox) closeLightbox();
-});
-document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
-document.getElementById('lightbox-prev').addEventListener('click', (e) => { e.stopPropagation(); navigateLightbox(-1); });
-document.getElementById('lightbox-next').addEventListener('click', (e) => { e.stopPropagation(); navigateLightbox(1); });
-
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') {
-    closeLightbox();
-    if (menuOpen) setMenu(false);
-  }
-  if (lightbox.classList.contains('active')) {
-    if (e.key === 'ArrowLeft') navigateLightbox(-1);
-    if (e.key === 'ArrowRight') navigateLightbox(1);
-  }
-});
-
-
-/* ---------------------------------------------------------------
-   QUICK CHANGE — costume switcher
-   --------------------------------------------------------------- */
-
-const qcCard = document.getElementById('qc-card');
-
-if (qcCard) {
-  const qcLayers = qcCard.querySelectorAll('.qc-layer');
-  const qcBtns = document.querySelectorAll('.qc-btn');
-  let qcIndex = 0;
-
-  function setCostume(i) {
-    qcIndex = i;
-    qcLayers.forEach((layer, j) => layer.classList.toggle('qc-active', j === i));
-    qcBtns.forEach((btn, j) => {
-      btn.classList.toggle('active', j === i);
-      btn.setAttribute('aria-pressed', String(j === i));
-    });
-  }
-
-  qcCard.addEventListener('click', () => setCostume(1 - qcIndex));
-  qcCard.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      setCostume(1 - qcIndex);
-    }
-  });
-  qcBtns.forEach((btn) => btn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    setCostume(Number(btn.dataset.qc));
-  }));
-}
-
-
-/* ---------------------------------------------------------------
-   AVANT / APRÈS SLIDER
-   --------------------------------------------------------------- */
-
-const baSlider = document.getElementById('ba-slider');
-
-if (baSlider) {
-  const handle = baSlider.querySelector('.ba-handle');
-  let dragging = false;
-
-  /* nudge the handle once when the slider first becomes visible */
-  const hintObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        baSlider.classList.add('hint');
-        hintObserver.disconnect();
+  const menu = $('.menu');
+  const menuButton = $('.menu-bouton');
+  const setMenu = (open) => {
+    document.body.classList.toggle('menu-ouvert', open);
+    menuButton.setAttribute('aria-expanded', String(open));
+    menuButton.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+    $$('main, .pied').forEach((el) => { el.inert = open; });
+  };
+  if (menu) {
+    menuButton.addEventListener('click', () => setMenu(menuButton.getAttribute('aria-expanded') !== 'true'));
+    menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && document.body.classList.contains('menu-ouvert')) {
+        setMenu(false);
+        menuButton.focus();
       }
     });
-  }, { threshold: 0.5 });
-  hintObserver.observe(baSlider);
-
-  function setPosition(clientX) {
-    const rect = baSlider.getBoundingClientRect();
-    const pct = Math.min(96, Math.max(4, ((clientX - rect.left) / rect.width) * 100));
-    baSlider.style.setProperty('--ba', pct + '%');
-    handle.setAttribute('aria-valuenow', String(Math.round(pct)));
+    matchMedia('(min-width: 1000px)').addEventListener('change', () => setMenu(false));
   }
 
-  baSlider.addEventListener('pointerdown', (e) => {
-    dragging = true;
-    baSlider.setPointerCapture(e.pointerId);
-    setPosition(e.clientX);
-  });
-  baSlider.addEventListener('pointermove', (e) => {
-    if (dragging) setPosition(e.clientX);
-  });
-  baSlider.addEventListener('pointerup', () => { dragging = false; });
-  baSlider.addEventListener('pointercancel', () => { dragging = false; });
+  /* --- Reveals --- */
 
-  handle.addEventListener('keydown', (e) => {
-    const current = parseFloat(getComputedStyle(baSlider).getPropertyValue('--ba')) || 50;
-    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+  const revealer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('vu');
+      revealer.unobserve(entry.target);
+    });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  $$('.rev').forEach((el) => revealer.observe(el));
+
+  /* --- Défilé: arrows for the native horizontal scroller --- */
+
+  const runway = $('.defile');
+  if (runway) {
+    const [previous, next] = $$('.fleche');
+    const walk = (direction) => runway.scrollBy({ left: direction * runway.clientWidth * 0.7, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+    const update = () => {
+      previous.disabled = runway.scrollLeft < 8;
+      next.disabled = runway.scrollLeft + runway.clientWidth > runway.scrollWidth - 8;
+    };
+    previous.addEventListener('click', () => walk(-1));
+    next.addEventListener('click', () => walk(1));
+    runway.addEventListener('scroll', update, { passive: true });
+    new ResizeObserver(update).observe(runway);
+    update();
+  }
+
+  /* --- Photo viewer: the photograph grows out of the page --- */
+
+  const viewer = $('.visionneuse');
+  const pieces = $$('.piece');
+  if (viewer && pieces.length) {
+    const photo = $('img', viewer);
+    const [caption, counter] = $$('figcaption span', viewer);
+    const link = (i) => $('a', pieces[i]);
+    let index = 0;
+
+    const show = (i) => {
+      index = (i + pieces.length) % pieces.length;
+      const thumb = $('img', pieces[index]);
+      photo.src = link(index).href;
+      photo.alt = thumb.alt;
+      caption.textContent = $('figcaption', pieces[index]).firstChild.textContent.trim();
+      counter.textContent = `${index + 1} / ${pieces.length}`;
+    };
+    /* The thumbnail and the large photo share a name for one transition */
+    const morph = (from, to, change) => {
+      if (!document.startViewTransition || reducedMotion.matches) return change();
+      from.style.viewTransitionName = 'photo';
+      const transition = document.startViewTransition(async () => {
+        from.style.viewTransitionName = '';
+        change();
+        to().style.viewTransitionName = 'photo';
+        await Promise.race([photo.decode().catch(() => {}), new Promise((done) => setTimeout(done, 400))]);
+      });
+      transition.finished.finally(() => { to().style.viewTransitionName = ''; });
+    };
+    const close = () => {
+      if (!viewer.open) return;
+      const thumb = $('img', pieces[index]);
+      pieces[index].scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+      morph(photo, () => thumb, () => viewer.close());
+    };
+
+    pieces.forEach((piece, i) => link(i).addEventListener('click', (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
       e.preventDefault();
-      const next = current + (e.key === 'ArrowLeft' ? -5 : 5);
-      const pct = Math.min(96, Math.max(4, next));
-      baSlider.style.setProperty('--ba', pct + '%');
-      handle.setAttribute('aria-valuenow', String(Math.round(pct)));
-    }
-  });
-}
+      morph($('img', piece), () => photo, () => { show(i); viewer.showModal(); });
+    }));
+    $('.vis-fermer').addEventListener('click', close);
+    $('.vis-avant').addEventListener('click', () => show(index - 1));
+    $('.vis-apres').addEventListener('click', () => show(index + 1));
+    viewer.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
+    viewer.addEventListener('close', () => link(index).focus({ preventScroll: true }));
+    viewer.addEventListener('click', (e) => { if (!e.target.closest('button')) close(); });
+    viewer.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') show(index - 1);
+      if (e.key === 'ArrowRight') show(index + 1);
+    });
+    let touchX = null;
+    viewer.addEventListener('touchstart', (e) => { touchX = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    viewer.addEventListener('touchend', (e) => {
+      if (touchX === null) return;
+      const moved = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(moved) > 50) show(index + (moved < 0 ? 1 : -1));
+    }, { passive: true });
+  }
 
+  /* --- Changement de costume --- */
 
-/* ---------------------------------------------------------------
-   CONTACT FORM — opens the visitor's mail client
-   --------------------------------------------------------------- */
+  const dressing = $('.loge');
+  if (dressing) {
+    const outfits = $$('picture', dressing);
+    const choices = $$('.loge-choix button');
+    let worn = 0;
+    const wear = (i) => {
+      worn = i;
+      outfits.forEach((el, j) => el.classList.toggle('actif', j === i));
+      choices.forEach((el, j) => el.setAttribute('aria-pressed', String(j === i)));
+    };
+    dressing.addEventListener('click', () => wear(1 - worn));
+    choices.forEach((el, i) => el.addEventListener('click', () => wear(i)));
+  }
 
-const contactForm = document.getElementById('contact-form');
-const formStatus = document.getElementById('form-status');
+  /* --- Avant / après --- */
 
-if (contactForm) {
-  contactForm.addEventListener('submit', (event) => {
-    event.preventDefault();
+  const slider = $('.avant-apres');
+  if (slider) {
+    const handle = $('.poignee', slider);
+    let position = 50;
+    const place = (value) => {
+      position = Math.min(97, Math.max(3, value));
+      slider.style.setProperty('--ba', `${position}%`);
+      handle.setAttribute('aria-valuenow', String(Math.round(position)));
+    };
+    const follow = (e) => {
+      const box = slider.getBoundingClientRect();
+      place(((e.clientX - box.left) / box.width) * 100);
+    };
+    slider.addEventListener('pointerdown', (e) => { slider.setPointerCapture(e.pointerId); follow(e); });
+    slider.addEventListener('pointermove', (e) => { if (slider.hasPointerCapture(e.pointerId)) follow(e); });
+    handle.addEventListener('keydown', (e) => {
+      const target = { ArrowLeft: position - 5, ArrowRight: position + 5, Home: 0, End: 100 }[e.key];
+      if (target === undefined) return;
+      e.preventDefault();
+      place(target);
+    });
+  }
 
-    const name = contactForm.querySelector('#name').value.trim();
-    const email = contactForm.querySelector('#email').value.trim();
-    const service = contactForm.querySelector('#service').value;
-    const message = contactForm.querySelector('#message').value.trim();
+  /* --- Contact form: opens the visitor's own mail application --- */
 
-    if (!name || !email || !message) {
-      formStatus.textContent = 'Merci de remplir votre nom, votre email et votre message.';
-      return;
-    }
+  const form = $('#contact-form');
+  if (form) {
+    const status = $('#form-status');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const value = (key) => form.elements[key].value.trim();
+      const missing = ['name', 'email', 'message'].filter((key) => {
+        const empty = !value(key);
+        form.elements[key].setAttribute('aria-invalid', String(empty));
+        return empty;
+      });
+      if (missing.length) {
+        status.textContent = 'Merci de remplir votre nom, votre email et votre message.';
+        form.elements[missing[0]].focus();
+        return;
+      }
+      const service = value('service');
+      const subject = `Demande — ${service || 'renseignement'} — ${value('name')}`;
+      const body = `Bonjour Delphine,\n\n${value('message')}\n\n---\nNom : ${value('name')}\nEmail : ${value('email')}\nProjet : ${service || 'Non précisé'}`;
+      status.textContent = 'Votre messagerie s’ouvre avec le message prêt à envoyer. Si rien ne se passe, écrivez à roger.delphe1@orange.fr';
+      location.href = `mailto:roger.delphe1@orange.fr?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    });
+  }
 
-    const subject = encodeURIComponent(`Demande — ${service || 'renseignement'} — ${name}`);
-    const body = encodeURIComponent(
-      `Bonjour Delphine,\n\n${message}\n\n---\nNom : ${name}\nEmail : ${email}\nProjet : ${service || 'Non précisé'}`
-    );
+  /* --- Map: Google is contacted only when the visitor asks --- */
 
-    formStatus.textContent = 'Ouverture de votre messagerie… Si rien ne se passe, écrivez à roger.delphe1@orange.fr';
-    window.location.href = `mailto:roger.delphe1@orange.fr?subject=${subject}&body=${body}`;
-  });
-}
-
-
-/* ---------------------------------------------------------------
-   MAP — Google Maps loads only when the visitor asks for it
-   --------------------------------------------------------------- */
-
-const mapRequest = document.getElementById('map-request');
-const mapShow = document.getElementById('map-show');
-
-if (mapRequest && mapShow) {
-  mapShow.hidden = false;
-  mapShow.addEventListener('click', () => {
-    const map = document.createElement('iframe');
-    map.src = mapRequest.dataset.mapSrc;
-    map.title = 'Localisation Delph Couture 34 — Castelnau-de-Guers';
-    map.style.cssText = 'border:0;width:100%;height:100%;';
-    map.allowFullscreen = true;
-    map.referrerPolicy = 'no-referrer-when-downgrade';
-    mapRequest.replaceWith(map);
-    map.focus();
-  });
+  const mapRequest = $('#map-request');
+  if (mapRequest) {
+    const button = $('button', mapRequest);
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      const map = document.createElement('iframe');
+      map.src = mapRequest.dataset.mapSrc;
+      map.title = 'Carte : atelier Delph Couture 34, Castelnau-de-Guers';
+      map.referrerPolicy = 'no-referrer-when-downgrade';
+      mapRequest.replaceWith(map);
+      map.focus();
+    });
+  }
 }

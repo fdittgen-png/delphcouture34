@@ -2,86 +2,50 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mentions légales — Delph Couture 34</title>
-  <meta name="description" content="Mentions légales de Delph Couture 34 — Delphine Roger, couturière et costumière à Castelnau-de-Guers.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mentions légales | Delph Couture 34</title>
+  <meta name="description" content="Mentions légales de Delph Couture 34 : Delphine Roger, couturière et costumière à Castelnau-de-Guers.">
   <meta name="robots" content="noindex, follow">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400&family=Instrument+Sans:ital,wght@0,400;0,500;0,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --calicot: #F6F2EC;
-      --ink: #26202E;
-      --muted: #6F6779;
-      --rose: #A82B4F;
-      --rose-clair: #E387A0;
-      --fil: #CFC6B8;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: "Instrument Sans", system-ui, sans-serif;
-      background: var(--calicot);
-      color: var(--ink);
-      line-height: 1.75;
-      padding: 5rem 1.25rem 4rem;
-      -webkit-font-smoothing: antialiased;
-    }
-    .container { max-width: 44rem; margin: 0 auto; }
-    .piece-label {
-      font-family: "IBM Plex Mono", ui-monospace, monospace;
-      font-size: 0.6rem;
-      text-transform: uppercase;
-      letter-spacing: 0.3em;
-      color: var(--rose);
-      margin-bottom: 1.25rem;
-    }
-    h1 {
-      font-family: "Fraunces", Georgia, serif;
-      font-size: clamp(2.2rem, 5vw, 3.2rem);
-      font-weight: 300;
-      letter-spacing: -0.01em;
-      line-height: 1.1;
-      margin-bottom: 2.5rem;
-    }
-    .stitch-line {
-      height: 1px;
-      background-image: linear-gradient(90deg, var(--fil) 55%, transparent 55%);
-      background-size: 9px 1px;
-      width: 6rem;
-      margin: 0 0 3rem;
-    }
-    h2 {
-      font-family: "Fraunces", Georgia, serif;
-      font-size: 1.35rem;
-      font-weight: 400;
-      margin: 2.5rem 0 0.75rem;
-    }
-    p { margin-bottom: 1rem; color: var(--muted); font-size: 0.95rem; }
-    strong { color: var(--ink); font-weight: 500; }
-    a { color: var(--rose); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.3s; }
-    a:hover { border-bottom-color: var(--rose); }
-    .back {
-      display: inline-block;
-      margin-top: 3.5rem;
-      font-family: "IBM Plex Mono", ui-monospace, monospace;
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.2em;
-      color: var(--ink);
-      border-bottom: 1px dashed var(--fil);
-      padding-bottom: 0.2rem;
-    }
-    .back:hover { color: var(--rose); border-bottom-color: var(--rose-clair); }
-  </style>
-  <link rel="stylesheet" href="css/consent.css">
+  <meta name="theme-color" content="#F6F2EC">
+  <link rel="icon" href="favicon.ico" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="favicon.ico">
+  <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <main class="container">
-    <p class="piece-label">Pièce annexe — Information légale</p>
+  <a class="passer" href="#contenu">Aller au contenu</a>
+
+  <nav class="nav en-haut" aria-label="Navigation principale">
+    <div class="wrap">
+      <a class="logo" href="index.html" aria-label="Delph Couture 34, accueil">Delph Couture <span>34</span></a>
+      <ul>
+        <li><a href="costumes-de-scene.html">La scène</a></li>
+        <li><a href="couture-sur-mesure.html">Sur-mesure</a></li>
+        <li><a href="confection-interieur.html">Intérieur</a></li>
+        <li><a href="index.html#methode">La méthode</a></li>
+        <li><a class="bouton" href="index.html#contact">Me contacter</a></li>
+      </ul>
+      <button type="button" class="menu-bouton" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+    </div>
+  </nav>
+  <div class="menu" id="menu">
+    <a href="costumes-de-scene.html">La scène</a>
+    <a href="couture-sur-mesure.html">Sur-mesure</a>
+    <a href="confection-interieur.html">Intérieur</a>
+    <a href="index.html#methode">La méthode</a>
+    <a href="index.html#contact">Contact</a>
+    <div class="bati"></div>
+    <a class="menu-contact" href="tel:+33789575561">07 89 57 55 61</a>
+    <a class="menu-contact" href="mailto:roger.delphe1@orange.fr">roger.delphe1@orange.fr</a>
+  </div>
+
+  <main id="contenu">
+    <div class="wrap"><article class="texte">
+    <p class="etiquette">Pièce annexe : information légale</p>
     <h1>Mentions légales</h1>
-    <div class="stitch-line"></div>
+    <div class="bati"></div>
 
     <h2>Éditeur du site</h2>
     <p>
@@ -131,10 +95,10 @@
       Refuser ne change rien au fonctionnement du site. Votre réponse est conservée 6 mois dans votre navigateur. Vous pouvez la modifier à tout moment.
     </p>
     <p>
-      <button type="button" class="consent-link consent-change" data-consent-open hidden>Modifier mon choix</button>
+      <button type="button" data-consent-open hidden>Modifier mon choix</button>
     </p>
     <p>
-      La carte <strong>Google Maps</strong> de la page d'accueil ne se charge que si vous cliquez sur « Afficher la carte » ; Google peut alors déposer des cookies. Le site charge aussi des polices <strong>Google Fonts</strong> depuis les serveurs de Google, qui reçoit à cette occasion votre adresse IP.
+      La carte <strong>Google Maps</strong> ne se charge que si vous cliquez sur « Afficher la carte » ; Google peut alors déposer des cookies. Les polices et les images sont hébergées avec le site.
     </p>
 
     <h2>Droit applicable</h2>
@@ -142,8 +106,34 @@
       Les présentes mentions légales sont soumises au droit français. En cas de litige, les tribunaux français seront seuls compétents.
     </p>
 
-    <a href="./" class="back">&larr; Retour à l'accueil</a>
+    <p style="margin-top: 3rem"><a href="index.html">Retour à l'accueil</a></p>
+    </article></div>
   </main>
+
+  <footer class="pied nuit">
+    <div class="wrap">
+      <div class="pied-haut">
+        <a class="logo" href="index.html">Delph Couture <span>34</span></a>
+        <ul>
+          <li><a href="costumes-de-scene.html">Costumes de scène</a></li>
+          <li><a href="couture-sur-mesure.html">Couture sur-mesure</a></li>
+          <li><a href="confection-interieur.html">Confection d'intérieur</a></li>
+          <li><a href="https://www.facebook.com/delphcouture34" target="_blank" rel="noopener">Facebook</a></li>
+        </ul>
+      </div>
+      <div class="bati"></div>
+      <div class="pied-haut">
+        <p class="note">© 2026 Delphine Roger · SIRET 794 299 909 00018 · 2, rue Bombe Cul, 34120 Castelnau-de-Guers</p>
+        <ul class="note">
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
+          <li><a href="mentions-legales.html#confidentialite">Confidentialité</a></li>
+          <li><button type="button" data-consent-open hidden>Cookies</button></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
   <script src="js/consent.js"></script>
 </body>
 </html>

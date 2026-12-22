@@ -1,30 +1,33 @@
 # Delph Couture 34
 
-One-page French site for Delphine Roger, couturière and costumière in
-Castelnau-de-Guers, near Pézenas. The design, « Du village à la scène », is
-described in `CLAUDE.md`.
-
-An earlier redesign from November 2026 was replaced by this version at the owner's
-request. It remains in the history at commit `ad7013a`.
+French site for Delphine Roger, couturière and costumière in Castelnau-de-Guers,
+near Pézenas: a home page and one page per service. The design language, « Du village
+à la scène », is shown in `charte.html` and summarised in `CLAUDE.md`.
 
 ## Run and maintain
 
-Open `index.html` in a browser. There is no build step. Tailwind CSS, Google Fonts
-and, after the visitor agrees, the Google map and Google Analytics load from the internet.
+Open `index.html` in a browser. There is no build step and no library. Only the Google
+map and Google Analytics load from the internet, each after the visitor agrees.
 
-| File                        | Purpose                                                      |
-| --------------------------- | ------------------------------------------------------------ |
-| `index.html`                | Copy, gallery, contact form, metadata and structured data    |
-| `css/style.css`             | Design system, slider, image viewer and animations           |
-| `js/main.js`                | Menu, image viewer, costume switch, before/after slider, form |
-| `js/webmcp.js`              | WebMCP tools for AI agents, described below                  |
-| `js/consent.js`, `css/consent.css` | Consent request; loads Google Analytics after a yes  |
-| `images/`                   | Photographs as JPG and WebP pairs                            |
-| `mentions-legales.html`     | Business, privacy and hosting information                    |
-| `404.html`                  | Missing-page recovery                                        |
-| `robots.txt`, `sitemap.xml` | Crawl policy and page discovery                              |
-| `llms.txt`                  | Short factual summary for AI assistants                      |
-| `me-contacter/`, `portfolio/`, … | Redirect pages for the old Wix addresses, listed below  |
+| File | Purpose |
+| --- | --- |
+| `index.html` | Home page, with the business structured data |
+| `costumes-de-scene.html`, `couture-sur-mesure.html`, `confection-interieur.html` | One page per service, each with its own structured data |
+| `charte.html` | Living style guide, not indexed |
+| `css/style.css` | The whole design system |
+| `js/main.js` | Menu, défilé, photo viewer, costume switch, before/after slider, form, map |
+| `js/webmcp.js` | WebMCP tools for AI agents, described below |
+| `js/consent.js` | Consent request; loads Google Analytics after a yes |
+| `fonts/` | Self-hosted fonts (SIL Open Font License) |
+| `images/` | Photographs as JPG and WebP, plus a 640 px WebP for phones; `partage*.jpg` are the link previews |
+| `mentions-legales.html` | Business, privacy and hosting information |
+| `404.html` | Missing-page recovery |
+| `robots.txt`, `sitemap.xml` | Crawl policy and page discovery |
+| `llms.txt` | Short factual summary for AI assistants |
+| `me-contacter/`, `portfolio/`, … | Redirect pages for the old Wix addresses, listed below |
+
+The navigation, contact section and footer are repeated in each page: change them
+everywhere at once. After replacing a photograph, also replace its `-640.webp`.
 
 Google Analytics starts only after a visitor accepts. Do not add its tag to a page
 directly: `js/consent.js` loads it. The answer is kept for 6 months, and the « Cookies »
@@ -34,7 +37,8 @@ The contact form has no server. Submitting it opens the visitor's mail applicati
 with a prepared message, which the visitor sends.
 
 Keep the ids `accueil`, `realisations`, `costumes`, `couture`, `confection`,
-`methode` and `contact`, and `confidentialite` and `cookies` in the legal page: the
+`methode`, `questions` and `contact` in the home page, `creations`, `mariee`,
+`retouches` and `upcycling` in the service pages, and `confidentialite` and `cookies` in the legal page: the
 old Wix addresses lead to them. Keep local links relative, because the site also
 runs under `/delphcouture34/` on GitHub Pages.
 
@@ -46,17 +50,19 @@ runs under `/delphcouture34/` on GitHub Pages.
   `Content-Signal` repeats the choice published on the Wix site; `ai-train=yes`
   allows model training. Crawlers read this file only at the root of a host, so it
   takes effect once the site is served from its own domain.
-- `sitemap.xml` lists the page once with its photographs. `#section` addresses are not
-  separate pages for a search engine.
-- Structured data must describe what visitors can see. There is no `FAQPage` block,
-  because the page shows no questions and answers.
+- `sitemap.xml` lists the home page and the three service pages with their photographs.
+  Update `lastmod` when a page really changes.
+- Structured data must describe what visitors can see. The business is described once,
+  in `index.html`; the service pages refer to it by `@id`. The questions have no
+  `FAQPage` block, because Google no longer shows those results.
+- The coordinates are those of the village centre, not of the door.
 - `llms.txt` repeats facts from the site. Google does not use it. Update it together
   with the page.
 
 `js/webmcp.js` registers four [WebMCP](https://webmachinelearning.github.io/webmcp/)
 tools: `get_business_info`, `get_services`, `show_creations` and
-`prepare_project_request`. They read the page and its JSON-LD, so there is no second
-copy of the facts. The last one fills in the contact form and never submits it. WebMCP
+`prepare_project_request`. They work on the home page and the service pages, and read the
+facts from the pages themselves, so there is no second copy. The last one fills in the contact form and never submits it. WebMCP
 is a draft that still changes: the script supports `document.modelContext`, used by
 Chrome and ChatGPT, and the newer `window.toolManager`. To test in Chrome, turn on
 `chrome://flags/#enable-webmcp-testing`. Chrome offers WebMCP to ordinary visitors
@@ -83,16 +89,16 @@ sitemaps on 22 December 2026.
 | Old Wix path                                            | New destination                          |
 | ------------------------------------------------------- | ---------------------------------------- |
 | `/me-contacter`                                         | `/#contact`                              |
-| `/occasions-sp%C3%A9ciales`                             | `/#costumes`                             |
-| `/couturi%C3%A8re-sur-mesure`                           | `/#couture`                              |
-| `/divers`                                               | `/#confection`                           |
+| `/occasions-sp%C3%A9ciales`                             | `/costumes-de-scene.html`                |
+| `/couturi%C3%A8re-sur-mesure`                           | `/couture-sur-mesure.html`               |
+| `/divers`                                               | `/confection-interieur.html`             |
 | `/portfolio`                                            | `/#realisations`                         |
-| `/portfolio-collections/couture-sce%CC%80ne`            | `/#realisations`                         |
-| `/portfolio-collections/couture-sce%CC%80ne/costumes`   | `/#realisations`                         |
-| `/portfolio-collections/couture-sce%CC%80ne/the%CC%81atre` | `/#realisations`                      |
-| `/portfolio-collections/couture-sce%CC%80ne/vide%CC%81os-artistes` | `/#realisations`              |
-| `/portfolio-collections/divers`                         | `/#realisations`                         |
-| `/portfolio-collections/divers/meubles`                 | `/#realisations`                         |
+| `/portfolio-collections/couture-sce%CC%80ne`            | `/costumes-de-scene.html`                |
+| `/portfolio-collections/couture-sce%CC%80ne/costumes`   | `/costumes-de-scene.html`                |
+| `/portfolio-collections/couture-sce%CC%80ne/the%CC%81atre` | `/costumes-de-scene.html`                |
+| `/portfolio-collections/couture-sce%CC%80ne/vide%CC%81os-artistes` | `/costumes-de-scene.html`                |
+| `/portfolio-collections/divers`                         | `/confection-interieur.html`             |
+| `/portfolio-collections/divers/meubles`                 | `/confection-interieur.html`             |
 | `/mentions-l%C3%A9gales`                                | `/mentions-legales.html`                 |
 | `/conditions-d-utilisation`                             | `/mentions-legales.html`                 |
 | `/politique-de-confidentialit%C3%A9`                    | `/mentions-legales.html#confidentialite` |
@@ -170,6 +176,6 @@ published to GitHub Pages only when the checks pass; this needs **Settings →
 Pages → Source** set to **GitHub Actions**. To run the link check locally:
 `python3 .github/scripts/check_links.py`.
 
-Look at the page on a computer and a phone. Check the menu, image viewer, costume
+Look at the pages on a computer and a phone. Check the menu, défilé, photo viewer, costume
 switch, before/after slider, contact form, telephone and email links, and that the
 JSON-LD and sitemap still parse.

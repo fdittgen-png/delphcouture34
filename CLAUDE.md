@@ -1,46 +1,51 @@
 # Delphine Roger — Website
 
 ## Tech Stack
-- Static HTML (single page)
-- Tailwind CSS via CDN (`cdn.tailwindcss.com`)
-- Vanilla JavaScript (no framework, no build tools, no dependencies)
-- Google Fonts: Fraunces (display), Instrument Sans (body), IBM Plex Mono (labels)
-- No Node.js required
+- Static HTML: a home page and three service pages, no build step, no framework, no library
+- One stylesheet (`css/style.css`) and vanilla JavaScript
+- Self-hosted fonts in `fonts/`: Fraunces (display), Instrument Sans (body), IBM Plex Mono (labels)
+- Nothing loads from another server before the visitor agrees: keep it so (`mentions-legales.html` promises it)
 
 ## Project Structure
 ```
-website/
-├── index.html          # Single-page site (SEO head + JSON-LD kept intact)
-├── css/style.css       # Design system, stitch motif, slider, lightbox, reveals
-├── js/main.js          # Nav, mobile menu, reveals, lightbox, avant/après slider, mailto form
-├── js/webmcp.js        # WebMCP tools for AI agents: read the page, fill the form, never submit
-├── js/consent.js       # Consent request: Google Analytics loads only after a yes
-├── llms.txt            # Factual summary for AI assistants: keep aligned with the page
-├── images/             # Curated photos (JPG + WebP pairs, semantic names)
-│   ├── village-rouge.*      # Hero left (also copied as hero.jpg for og:image)
-│   ├── scene-*.*            # Costume gallery (Pièce N°1)
-│   ├── theatre-couple.*
-│   ├── atelier-*.*          # Sur-mesure section (Pièce N°2)
-│   └── interieur-*.*        # Intérieur incl. avant/après pair (Pièce N°3)
+├── index.html                  # Home + business JSON-LD
+├── costumes-de-scene.html      # Service page: stage costumes, full gallery
+├── couture-sur-mesure.html     # Service page: made to measure, alterations, upcycling
+├── confection-interieur.html   # Service page: home furnishings, before/after slider
+├── charte.html                 # Living style guide (noindex): the design language, in French
+├── mentions-legales.html, 404.html
+├── css/style.css               # Tokens, motifs, components, motion
+├── js/main.js                  # Nav, reveals, défilé, photo viewer, slider, mailto form, map
+├── js/webmcp.js                # WebMCP tools for AI agents: read the pages, fill the form, never submit
+├── js/consent.js               # Consent request: Google Analytics loads only after a yes
+├── llms.txt                    # Factual summary for AI assistants: keep aligned with the pages
+├── images/                     # name.jpg + name.webp + name-640.webp (phones); partage*.jpg = link previews
 ├── me-contacter/, portfolio/, …  # Redirects for old Wix addresses: keep the exact accent encoding
-└── CLAUDE.md
 ```
 Hosting, old addresses and the domain move: see `README.md`. The contact form only opens
 the visitor's mail application; never imply that the site sent a message.
+Navigation, contact section and footer are repeated in every page: change them together.
 
-## Design — « Du village à la scène »
-- Concept: quiet Languedoc atelier vs. flamboyant stage; split-screen day/night hero diptych
-- Palette: calicot #F6F2EC, écru #EDE7DC, encre #191521, rose #A82B4F, rose clair #E387A0, fil #CFC6B8
-- Signature motifs: tacking-stitch dashed lines, pattern-piece section labels (« Pièce N°1 — … », IBM Plex Mono)
-- Signature interaction: avant/après drag slider (reupholstered armchair) in #confection
-- Copy rule: keep French texts SHORT — photos carry the proof; one short paragraph per section max
-- Sections: hero → facts strip → #realisations (dark) → #couture → #confection (écru) → #methode → #contact (dark) → footer
-- Mobile-first, reduced-motion respected, keyboard-accessible lightbox/slider
+## Design language — « Du village à la scène »
+`charte.html` is the reference; every page, link preview and social image follows it.
+- Idea: the atelier by day is quiet, the costume by night takes the light. A section is day
+  (calicot, écru) or night (`.nuit`), never in between; night is for the stage and the contact
+- Components read role variables (`--fond`, `--texte`, `--discret`, `--accent`, `--couture`);
+  `.nuit` swaps them. Never write a colour directly in a component
+- One accent: rose #A82B4F by day, rose clair #E387A0 by night. The costumes bring the other colours
+- Titles: Fraunces 300, with one group of words in italic accent. Mono only for piece labels
+- Signatures: dashed tacking stitch for every line and border; « Pièce n°1 : … » labels on the home page
+- Square corners for images and boxes, round for buttons. No shadows, no filters on photos
+- Filled button only for the quote request; other actions use `.bouton-fil` or `.lien`
+- Motion: one gesture per screen (spotlight opening, thread sewn on scroll, photo growing from its
+  thumbnail), CSS scroll timelines and view transitions with a static fallback, reduced motion respected
+- Copy: Delphine speaks in the first person, short French texts, no superlatives, no dashes as
+  punctuation; one short paragraph per section. Never invent reviews, prices or facts
 
 ## Image Source
 - Original photos harvested from the old Wix site (static.wixstatic.com, media IDs prefixed b85bfa_/5a34f6_)
 - Wix page URLs use NFD-decomposed accents (e.g. `couture-sce%CC%80ne`) — NFC-encoded URLs 404
-- Photo credits (kept in page): Nils Jöhnk, F. Beddok, Hand Photography
+- Photo credits, as signed on the photos (kept in page): Nils Jöhnk, F. Beddok, Hervé Photograff, Ressan
 
 ## Business Info
 - **Owner:** Delphine Roger
@@ -53,7 +58,5 @@ the visitor's mail application; never imply that the site sent a message.
 ## To Open Locally
 Just open `index.html` in a browser. No server needed.
 
-## Verification Notes
-- Headless Chrome on this machine clamps window width to ~500 physical px and applies
-  Windows display scaling — for true mobile-width screenshots, embed the page in a
-  390px iframe wrapper and screenshot that.
+## Verification
+- `python3 .github/scripts/check_links.py`, then look at the pages at 390 px and 1440 px

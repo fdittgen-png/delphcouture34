@@ -2,96 +2,86 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Page introuvable — Delph Couture 34</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page introuvable | Delph Couture 34</title>
+  <meta name="description" content="Cette page n&#x27;existe pas ou a changé d&#x27;adresse.">
   <meta name="robots" content="noindex, follow">
-  <!-- A missing nested address must still find the home page, on github.io and on the domain. -->
+  <meta name="theme-color" content="#F6F2EC">
+  <!-- A missing nested address must still find the site, on github.io and on the domain. -->
   <base id="site-base" href="https://www.delphcouture34.com/">
   <script>
     document.getElementById('site-base').href = location.origin +
       (location.hostname === 'fdittgen-png.github.io' ? '/delphcouture34/' : '/');
   </script>
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;1,9..144,300&family=Instrument+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --calicot: #F6F2EC;
-      --ink: #26202E;
-      --muted: #6F6779;
-      --rose: #A82B4F;
-      --rose-clair: #E387A0;
-      --fil: #CFC6B8;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { height: 100%; }
-    body {
-      font-family: "Instrument Sans", system-ui, sans-serif;
-      background: var(--calicot);
-      color: var(--ink);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem;
-      text-align: center;
-      -webkit-font-smoothing: antialiased;
-    }
-    .error-code {
-      font-family: "Fraunces", Georgia, serif;
-      font-size: clamp(6rem, 20vw, 11rem);
-      font-weight: 300;
-      font-style: italic;
-      line-height: 1;
-      color: var(--rose);
-    }
-    .label {
-      font-family: "IBM Plex Mono", ui-monospace, monospace;
-      font-size: 0.6rem;
-      text-transform: uppercase;
-      letter-spacing: 0.3em;
-      color: var(--muted);
-      margin: 1.25rem 0 2rem;
-    }
-    .stitch-line {
-      height: 1px;
-      background-image: linear-gradient(90deg, var(--fil) 55%, transparent 55%);
-      background-size: 9px 1px;
-      width: 6rem;
-      margin: 0 auto 2rem;
-    }
-    h1 {
-      font-family: "Fraunces", Georgia, serif;
-      font-size: clamp(1.5rem, 4vw, 2.4rem);
-      font-weight: 300;
-      margin-bottom: 1rem;
-    }
-    p { color: var(--muted); max-width: 30rem; margin: 0 auto 2.5rem; font-size: 0.95rem; line-height: 1.75; }
-    .cta {
-      display: inline-block;
-      padding: 0.85rem 2.2rem;
-      background: var(--rose);
-      color: var(--calicot);
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      border-radius: 999px;
-      text-decoration: none;
-      transition: background-color 0.3s, transform 0.3s;
-    }
-    .cta:hover { background: #8F2443; transform: translateY(-1px); }
-  </style>
+  <link rel="icon" href="favicon.ico" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="favicon.ico">
+  <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <main>
-    <div class="error-code">404</div>
-    <p class="label">Pièce introuvable</p>
-    <div class="stitch-line"></div>
-    <h1>Cette page n'existe pas</h1>
-    <p>
-      La page que vous cherchez a peut-être été déplacée ou n'existe plus. Retrouvez l'atelier de Delphine Roger sur la page d'accueil.
-    </p>
-    <a href="./" class="cta">Retour à l'accueil</a>
+  <a class="passer" href="404.html#contenu">Aller au contenu</a>
+
+  <nav class="nav en-haut" aria-label="Navigation principale">
+    <div class="wrap">
+      <a class="logo" href="index.html" aria-label="Delph Couture 34, accueil">Delph Couture <span>34</span></a>
+      <ul>
+        <li><a href="costumes-de-scene.html">La scène</a></li>
+        <li><a href="couture-sur-mesure.html">Sur-mesure</a></li>
+        <li><a href="confection-interieur.html">Intérieur</a></li>
+        <li><a href="index.html#methode">La méthode</a></li>
+        <li><a class="bouton" href="index.html#contact">Me contacter</a></li>
+      </ul>
+      <button type="button" class="menu-bouton" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+    </div>
+  </nav>
+  <div class="menu" id="menu">
+    <a href="costumes-de-scene.html">La scène</a>
+    <a href="couture-sur-mesure.html">Sur-mesure</a>
+    <a href="confection-interieur.html">Intérieur</a>
+    <a href="index.html#methode">La méthode</a>
+    <a href="index.html#contact">Contact</a>
+    <div class="bati"></div>
+    <a class="menu-contact" href="tel:+33789575561">07 89 57 55 61</a>
+    <a class="menu-contact" href="mailto:roger.delphe1@orange.fr">roger.delphe1@orange.fr</a>
+  </div>
+
+  <main id="contenu">
+    <section class="nuit">
+      <div class="wrap perdue">
+        <p class="etiquette">Erreur 404 : pièce introuvable</p>
+        <h1>Le fil est <em>coupé</em></h1>
+        <p class="chapeau">Cette page a été déplacée ou n'existe plus.</p>
+        <div class="boutons"><a href="index.html" class="bouton">Retour à l'accueil</a><a href="index.html#contact" class="bouton-fil">Contacter l'atelier</a></div>
+      </div>
+    </section>
   </main>
+
+  <footer class="pied nuit">
+    <div class="wrap">
+      <div class="pied-haut">
+        <a class="logo" href="index.html">Delph Couture <span>34</span></a>
+        <ul>
+          <li><a href="costumes-de-scene.html">Costumes de scène</a></li>
+          <li><a href="couture-sur-mesure.html">Couture sur-mesure</a></li>
+          <li><a href="confection-interieur.html">Confection d'intérieur</a></li>
+          <li><a href="https://www.facebook.com/delphcouture34" target="_blank" rel="noopener">Facebook</a></li>
+        </ul>
+      </div>
+      <div class="bati"></div>
+      <div class="pied-haut">
+        <p class="note">© 2026 Delphine Roger · SIRET 794 299 909 00018 · 2, rue Bombe Cul, 34120 Castelnau-de-Guers</p>
+        <ul class="note">
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
+          <li><a href="mentions-legales.html#confidentialite">Confidentialité</a></li>
+          <li><button type="button" data-consent-open hidden>Cookies</button></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/consent.js"></script>
 </body>
 </html>

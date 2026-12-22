@@ -699,12 +699,13 @@
           </form>
 
           <div class="map-frame aspect-video">
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2892.5!2d3.4923!3d43.449!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sCastelnau-de-Guers!5e0!3m2!1sfr!2sfr!4v1"
-              style="border:0;width:100%;height:100%;" allowfullscreen="" loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-              title="Localisation Delph Couture 34 — Castelnau-de-Guers">
-            </iframe>
+            <!-- Google is contacted only when the visitor asks for the map -->
+            <div id="map-request" class="map-request" data-map-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2892.5!2d3.4923!3d43.449!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sCastelnau-de-Guers!5e0!3m2!1sfr!2sfr!4v1">
+              <p>2, rue Bombe Cul<br>34120 Castelnau-de-Guers</p>
+              <button type="button" id="map-show" class="btn-ghost" hidden>Afficher la carte</button>
+              <p class="map-note">Carte fournie par Google, qui peut déposer des cookies.
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=2+rue+Bombe+Cul+34120+Castelnau-de-Guers" target="_blank" rel="noopener">Ouvrir dans Google Maps</a></p>
+            </div>
           </div>
         </div>
       </div>

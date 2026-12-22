@@ -754,6 +754,38 @@ select.form-input option {
   filter: grayscale(0);
   opacity: 1;
 }
+.map-frame:has(.map-request) {
+  aspect-ratio: auto; /* lets the address grow on narrow screens */
+  filter: none;
+  opacity: 1;
+}
+.map-request {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  aspect-ratio: 16 / 9;
+  padding: 1rem;
+  text-align: center;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: rgba(246, 242, 236, 0.75);
+  border: 1px dashed rgba(246, 242, 236, 0.25);
+}
+.map-request .btn-ghost {
+  padding: 0.7rem 1.8rem;
+}
+.map-request .btn-ghost[hidden] {
+  display: none;
+}
+.map-note {
+  font-size: 0.78rem;
+}
+.map-note a {
+  color: var(--rose-clair);
+  text-decoration: underline;
+}
 
 /* ----------------------------------------------------------------
    SCROLL REVEAL

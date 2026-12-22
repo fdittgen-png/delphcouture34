@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Page introuvable — Delph Couture 34</title>
   <meta name="robots" content="noindex, follow">
+  <!-- A missing nested address must still find the home page, on github.io and on the domain. -->
+  <base id="site-base" href="https://www.delphcouture34.com/">
+  <script>
+    document.getElementById('site-base').href = location.origin +
+      (location.hostname === 'fdittgen-png.github.io' ? '/delphcouture34/' : '/');
+  </script>
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -85,7 +91,7 @@
     <p>
       La page que vous cherchez a peut-être été déplacée ou n'existe plus. Retrouvez l'atelier de Delphine Roger sur la page d'accueil.
     </p>
-    <a href="/" class="cta">Retour à l'accueil</a>
+    <a href="./" class="cta">Retour à l'accueil</a>
   </main>
 </body>
 </html>

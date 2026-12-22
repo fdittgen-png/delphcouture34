@@ -19,8 +19,11 @@ website/
 │   ├── theatre-couple.*
 │   ├── atelier-*.*          # Sur-mesure section (Pièce N°2)
 │   └── interieur-*.*        # Intérieur incl. avant/après pair (Pièce N°3)
+├── me-contacter/, portfolio/, …  # Redirects for old Wix addresses: keep the exact accent encoding
 └── CLAUDE.md
 ```
+Hosting, old addresses and the domain move: see `README.md`. The contact form only opens
+the visitor's mail application; never imply that the site sent a message.
 
 ## Design — « Du village à la scène »
 - Concept: quiet Languedoc atelier vs. flamboyant stage; split-screen day/night hero diptych

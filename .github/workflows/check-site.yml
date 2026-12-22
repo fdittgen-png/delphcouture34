@@ -1,0 +1,29 @@
+name: Check site
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # Local files only: an outage on another website cannot fail this check.
+      - name: Local links and images
+        run: python3 .github/scripts/check_links.py
+
+      # Nu Html Checker, the validator behind validator.w3.org.
+      - name: HTML
+        if: ${{ !cancelled() }}
+        run: |
+          npm install --prefix "$RUNNER_TEMP/vnu" --ignore-scripts --no-audit --no-fund vnu-jar@26.12.17
+          java -jar "$RUNNER_TEMP/vnu/node_modules/vnu-jar/build/dist/vnu.jar" --errors-only *.html
